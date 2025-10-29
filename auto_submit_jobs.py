@@ -38,7 +38,7 @@ def current_npostedjobs(user=None):
     """Return the number of jobs currently in the queue for the user."""
     user = user or os.getenv("USER")
     output = subprocess.run(["squeue", "-u", user], capture_output=True, text=True)
-    return len(output.stdout.strip().splitlines()) - 1  # minus header line
+    return len(output.stdout.strip().splitlines()) - 1  
 
 
 #Parameter definitions (example grid)
@@ -50,7 +50,7 @@ thetaO_values = [180.0, 0.0]
 thetaH_values = [90.0, 0.0]
 phi_values = [0.0]
 
-#Main loop that generates inputs and submit jobs
+#Loop that generates inputs and submit jobs
 for bas in basis_sets:
     for r in R_values:
         for H in rhh_values:
